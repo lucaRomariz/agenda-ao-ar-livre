@@ -1,0 +1,48 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 11 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: admin, agenda, auth, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying agenda.0001_initial... OK
+  Applying agenda.0002_activity_latitude_activity_longitude... OK
+  Applying agenda.0003_activity_organizer_registration... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying sessions.0001_initial...test_anonymous_user_cannot_create_activities (agenda.tests.ActivityTests.test_anonymous_user_cannot_create_activities) ... ok
+test_api_reads_only_published_activities (agenda.tests.ActivityTests.test_api_reads_only_published_activities) ... ok
+test_capacity_is_validated_in_form_and_database (agenda.tests.ActivityTests.test_capacity_is_validated_in_form_and_database) ... ok
+test_filter_pagination_and_private_detail (agenda.tests.ActivityTests.test_filter_pagination_and_private_detail) ... ok
+test_health_fails_when_database_is_unavailable (agenda.tests.ActivityTests.test_health_fails_when_database_is_unavailable) ... ok
+test_health_reports_running_version (agenda.tests.ActivityTests.test_health_reports_running_version) ... ok
+test_html_is_escaped (agenda.tests.ActivityTests.test_html_is_escaped) ... ok
+test_interface_reads_database_and_hides_drafts (agenda.tests.ActivityTests.test_interface_reads_database_and_hides_drafts) ... ok
+test_signup_register_and_cancel (agenda.tests.ActivityTests.test_signup_register_and_cancel) ... ok
+test_weather_outage_preserves_detail (agenda.tests.ActivityTests.test_weather_outage_preserves_detail) ... ok
+test_public_response_headers_and_private_redirect (agenda.test_security.PassiveHTTPTests.test_public_response_headers_and_private_redirect) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 1.488s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

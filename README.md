@@ -1,5 +1,30 @@
 # Agenda ao Ar Livre
 
+## Entrega 2 · Aplicação Django
+
+O catálogo permite buscar por cidade e texto, consultar a previsão do encontro, criar conta e gerenciar inscrições. Organizadores com permissões de atividade no painel administrativo cadastram encontros e consultam um relatório por cidade com exportação CSV.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export DJANGO_DEBUG=True
+cd src/backend
+python manage.py migrate
+python manage.py demo
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Abra [o catálogo local](http://127.0.0.1:8000/). Para demonstrar o relatório, atribua a atividade ao organizador no painel. Para testar inscrições, entre com uma conta de participante. A URL pública depende da hospedagem do grupo.
+
+- [API implementada e exemplos](docs/api/api-implementada.md)
+- [Testes e segurança](docs/seguranca/README.md)
+- [Configuração DevOps](docs/planejamento/entrega-2-devops.md)
+
+
+
 ![Assinatura visual](images/logo.svg)
 
 **Seu próximo encontro começa lá fora.** Plataforma proposta para organizar atividades gratuitas, controlar inscrições e consultar a previsão do tempo no local do evento.

@@ -1,0 +1,8 @@
+{% extends "agenda/base.html" %}
+{% block content %}
+<h1>Atividades por cidade</h1>
+<form><label>Cidade <input name="cidade" value="{{ request.GET.cidade }}"></label> <button>Filtrar</button> <button name="formato" value="csv">Baixar CSV</button></form>
+<p>Capacidade total dos seus encontros publicados. Para imprimir, use a opção Imprimir do navegador.</p>
+<table><thead><tr><th>Cidade</th><th>Encontros</th><th>Capacidade</th><th>Inscrições confirmadas</th></tr></thead><tbody>
+{% for row in rows %}<tr><td>{{ row.city }}</td><td>{{ row.total }}</td><td>{{ row.capacity }}</td><td>{{ row.confirmed }}</td></tr>{% empty %}<tr><td colspan="4">Nenhum encontro encontrado.</td></tr>{% endfor %}
+</tbody></table>{% endblock %}

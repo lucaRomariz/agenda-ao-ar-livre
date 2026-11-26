@@ -1,0 +1,14 @@
+{% extends "agenda/base.html" %}
+{% block content %}
+<h1>Seu próximo encontro começa lá fora.</h1>
+    <p class="intro">Consulte os encontros gratuitos cadastrados pelo grupo. A equipe pode criar e publicar atividades pelo painel de administração.</p>
+    <form><label>Buscar atividade <input name="q" value="{{ request.GET.q }}"></label> <label>Cidade <input name="cidade" value="{{ request.GET.cidade }}"></label> <button>Buscar</button></form>
+    <section class="grid" aria-label="Atividades publicadas">
+      {% for activity in activities %}<article>
+        <h2><a href="{% url 'detail' activity.pk %}">{{ activity.title }}</a></h2><p>{{ activity.description }}</p>
+        <dl><dt>Quando</dt><dd>{{ activity.starts_at|date:"d/m/Y H:i" }}</dd>
+          <dt>Onde</dt><dd>{{ activity.place }} · {{ activity.city }}</dd>
+          <dt>Capacidade</dt><dd>{{ activity.capacity }} participantes</dd></dl>
+      </article>{% empty %}<p>Nenhuma atividade publicada. A equipe pode cadastrar o primeiro encontro em <a href="/admin/agenda/activity/add/">Administrar</a>.</p>{% endfor %}
+    </section>
+  {% endblock %}

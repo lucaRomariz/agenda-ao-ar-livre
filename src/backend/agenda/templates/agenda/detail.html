@@ -1,0 +1,9 @@
+{% extends "agenda/base.html" %}
+{% block content %}
+<a href="/">Voltar ao catálogo</a><h1>{{ activity.title }}</h1>
+<p>{{ activity.description }}</p><p>{{ activity.starts_at }} · {{ activity.place }}, {{ activity.city }}</p>
+<p>Capacidade de {{ activity.capacity }} participantes.</p>
+<h2>Previsão para o encontro</h2><p>{{ weather.mensagem }}</p><a href="https://open-meteo.com/">Fonte meteorológica · Open-Meteo</a>
+{% if user.is_authenticated %}<form method="post" action="{% url 'register' activity.pk %}">{% csrf_token %}
+{% if confirmed %}<button name="acao" value="cancelar">Cancelar inscrição</button>{% else %}<button name="acao" value="inscrever">Inscrever-me</button>{% endif %}</form>
+{% else %}<a href="{% url 'login' %}?next={{ request.path }}">Entre para se inscrever</a>{% endif %}{% endblock %}

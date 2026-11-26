@@ -11,3 +11,9 @@ __pycache__/
 # Artefatos locais
 .tmp/
 *.log
+.deploy/
+staticfiles/
+
+# Referência local do professor
+/universidade/
+/universidade.zip
