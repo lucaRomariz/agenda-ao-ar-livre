@@ -93,3 +93,21 @@ footer { padding:20px 0; border-top:1px solid var(--line); }
   .readings { grid-template-columns:1fr 1fr; padding:12px; gap:8px; }
   .rain { grid-column:1/-1; }
 }
+
+.registrations-heading h1 { margin:0; }
+.booking { display:grid; grid-template-columns:3fr 2fr; padding:0; overflow:hidden; }
+.booking-info { display:flex; align-items:flex-start; gap:20px; padding:24px; }
+.booking-info time { flex:none; }
+.booking-info h2 { margin:6px 0; font-size:1.36rem; }
+.booking-info h2 a { text-decoration:none; }
+.booking-info h2 a:hover { text-decoration:underline; }
+.booking-info p { color:var(--muted); margin:0 0 12px; }
+.booking-state { font-size:.88rem; }
+.booking-weather { display:flex; flex-direction:column; justify-content:center; padding:20px 24px; font-size:.93rem; }
+.booking-weather strong { font-size:1.35rem; letter-spacing:-.03em; }
+.booking-weather b { margin-top:8px; }
+@media(max-width:760px) {
+  .booking { grid-template-columns:1fr; }
+  .booking-info { padding:20px 16px; gap:14px; }
+  .booking-weather { padding:16px; }
+}

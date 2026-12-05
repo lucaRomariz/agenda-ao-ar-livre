@@ -1,4 +1,5 @@
 import csv
+from concurrent.futures import ThreadPoolExecutor
 
 from django.conf import settings
 from django.db import connection, DatabaseError
@@ -153,4 +154,10 @@ def register(request, pk):
 @login_required
 def registrations(request):
     rows = Registration.objects.filter(user=request.user).select_related('activity').order_by('activity__starts_at')
+    # Consultas independentes em paralelo para evitar somar os tempos de espera.
+    activities = [row.activity for row in rows]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for row, weather in zip(rows, pool.map(forecast, activities)):
+            row.weather = weather
+            row.outlook = outlook(weather)
     return render(request, 'agenda/registrations.html', {'rows': rows})
