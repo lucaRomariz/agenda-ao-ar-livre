@@ -1,0 +1,7 @@
+{% if activity.starts_at <= now %}
+<span class="status closed">Inscrições encerradas</span>
+{% elif activity.remaining <= 0 %}
+<span class="status closed">Lotado</span>
+{% else %}
+<span class="status">{{ activity.remaining }} vaga{{ activity.remaining|pluralize }}</span>
+{% endif %}

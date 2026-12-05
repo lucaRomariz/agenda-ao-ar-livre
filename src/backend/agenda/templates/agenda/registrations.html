@@ -1,2 +1,2 @@
 {% extends "agenda/base.html" %}
-{% block content %}<h1>Minhas inscrições</h1>{% for row in rows %}<article>{{ row.activity.title }} · {{ row.activity.starts_at }} · {{ row.confirmed|yesno:"Confirmada,Cancelada" }}</article>{% empty %}<p>Você ainda não tem inscrições.</p>{% endfor %}<a href="/">Explorar atividades</a>{% endblock %}
+{% block content %}<h1>Minhas inscrições</h1>{% for row in rows %}<article>{% if row.activity.published %}<a href="/atividades/{{ row.activity_id }}/">{{ row.activity.title }}</a>{% else %}{{ row.activity.title }}{% endif %} · {{ row.activity.starts_at }} · {{ row.confirmed|yesno:"Confirmada,Cancelada" }}</article>{% empty %}<p>Você ainda não tem inscrições.</p>{% endfor %}<a href="/">Explorar atividades</a>{% endblock %}

@@ -6,7 +6,7 @@ from django.http import JsonResponse
 from django.shortcuts import render
 from django.views.decorators.http import require_GET
 from django.core.paginator import Paginator
-from django.db.models import Count, Q, Sum
+from django.db.models import Count, F, Q, Sum
 from django.shortcuts import get_object_or_404
 from django.contrib import messages
 from django.contrib.auth import login
@@ -32,10 +32,19 @@ def catalogue(request):
     return records
 
 
+def with_availability(records):
+    return records.annotate(
+        remaining=F('capacity') - Count('registrations', filter=Q(registrations__confirmed=True))
+    ).order_by('starts_at', 'id')
+
+
 @require_GET
 def detail(request, pk):
-    activity = get_object_or_404(Activity, published=True, pk=pk)
-    return render(request, 'agenda/detail.html', {'activity': activity, 'weather': forecast(activity), 'confirmed': request.user.is_authenticated and activity.registrations.filter(user=request.user, confirmed=True).exists()})
+    activity = get_object_or_404(with_availability(Activity.objects.filter(published=True)), pk=pk)
+    confirmed = request.user.is_authenticated and activity.registrations.filter(user=request.user, confirmed=True).exists()
+    return render(request, 'agenda/detail.html', {
+        'activity': activity, 'weather': forecast(activity), 'confirmed': confirmed, 'now': timezone.now(),
+    })
 
 
 @require_GET
@@ -75,7 +84,8 @@ def report(request):
 @require_GET
 def index(request):
     return render(request, 'agenda/index.html', {
-        'activities': catalogue(request), 'version': settings.APP_VERSION,
+        'activities': with_availability(catalogue(request)), 'now': timezone.now(),
+        'cities': Activity.objects.filter(published=True).order_by('city').values_list('city', flat=True).distinct(),
     })
 
 

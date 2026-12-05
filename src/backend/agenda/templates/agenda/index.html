@@ -1,14 +1,31 @@
 {% extends "agenda/base.html" %}
 {% block content %}
-<h1>Seu próximo encontro começa lá fora.</h1>
-    <p class="intro">Consulte os encontros gratuitos cadastrados pelo grupo. A equipe pode criar e publicar atividades pelo painel de administração.</p>
-    <form><label>Buscar atividade <input name="q" value="{{ request.GET.q }}"></label> <label>Cidade <input name="cidade" value="{{ request.GET.cidade }}"></label> <button>Buscar</button></form>
-    <section class="grid" aria-label="Atividades publicadas">
-      {% for activity in activities %}<article>
-        <h2><a href="{% url 'detail' activity.pk %}">{{ activity.title }}</a></h2><p>{{ activity.description }}</p>
-        <dl><dt>Quando</dt><dd>{{ activity.starts_at|date:"d/m/Y H:i" }}</dd>
-          <dt>Onde</dt><dd>{{ activity.place }} · {{ activity.city }}</dd>
-          <dt>Capacidade</dt><dd>{{ activity.capacity }} participantes</dd></dl>
-      </article>{% empty %}<p>Nenhuma atividade publicada. A equipe pode cadastrar o primeiro encontro em <a href="/admin/agenda/activity/add/">Administrar</a>.</p>{% endfor %}
-    </section>
-  {% endblock %}
+<section class="hero">
+  <div class="landscape" aria-hidden="true"><i></i><b></b></div>
+  <h1>Seu próximo encontro<br> começa <em>lá fora.</em></h1>
+  <form class="filters">
+    <label>Atividade<input name="q" type="search" placeholder="Yoga, pedal, fotografia…" value="{{ request.GET.q }}"></label>
+    <label>Cidade<input name="cidade" list="cidades" placeholder="Todas as cidades" value="{{ request.GET.cidade }}"></label>
+    <datalist id="cidades">{% for city in cities %}<option value="{{ city }}">{% endfor %}</datalist>
+    <button>Buscar encontros</button>
+  </form>
+</section>
+<div class="heading">
+  <h2>Encontros gratuitos <small>({{ activities|length }})</small></h2>
+  {% if request.GET %}<a href="/">Limpar filtros</a>{% endif %}
+</div>
+<section class="grid" aria-label="Atividades publicadas">
+  {% for activity in activities %}
+  <a class="event" href="{% url 'detail' activity.pk %}">
+    <time datetime="{{ activity.starts_at|date:'c' }}"><span>{{ activity.starts_at|date:"M" }}</span>{{ activity.starts_at|date:"d" }}</time>
+    <div>
+      <small>{{ activity.starts_at|date:"l"|capfirst }} · {{ activity.starts_at|date:"H:i" }}</small>
+      <h3>{{ activity.title }}</h3>
+      <p>{{ activity.place }} · {{ activity.city }}</p>
+      {% include "agenda/availability.html" %}
+    </div>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+  {% empty %}<p>Nenhum encontro encontrado. Experimente outra busca.</p>{% endfor %}
+</section>
+{% endblock %}
