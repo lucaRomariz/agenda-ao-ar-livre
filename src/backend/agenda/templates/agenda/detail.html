@@ -6,10 +6,13 @@
   <h1>{{ activity.title }}</h1>
   <strong>{{ activity.place }} · {{ activity.city }}</strong>
   <p>{{ activity.description }}</p>
+  {% if activity.cancelled_at %}
+    {% include "agenda/cancellation.html" %}
+  {% else %}
   {% include "agenda/availability.html" %} · Capacidade de {{ activity.capacity }} participantes
   {% include "agenda/weather.html" %}
   {% if user.is_authenticated and user.pk == activity.organizer_id %}
-    Você organiza este encontro. <a href="/relatorio/">Ver relatório</a>
+    Você organiza este encontro. <a href="/meus-encontros/">Gerenciar</a> · <a href="/relatorio/">Ver relatório</a>
   {% elif activity.starts_at > now %}
     {% if confirmed or activity.remaining > 0 %}
       {% if user.is_authenticated %}
@@ -19,6 +22,7 @@
         </form>
       {% else %}<a class="button" href="{% url 'login' %}?next={{ request.path }}">Entre para se inscrever</a>{% endif %}
     {% endif %}
+  {% endif %}
   {% endif %}
 </article>
 {% endblock %}

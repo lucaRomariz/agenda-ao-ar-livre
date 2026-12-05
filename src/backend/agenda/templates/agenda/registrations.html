@@ -13,9 +13,12 @@
         <small>{{ activity.starts_at|date:"l"|capfirst }} · {{ activity.starts_at|date:"H:i" }} · {{ activity.starts_at|date:"Y" }}</small>
         <h2>{% if activity.published %}<a href="{% url 'detail' activity.pk %}">{{ activity.title }} ↗</a>{% else %}{{ activity.title }}{% endif %}</h2>
         <p>{{ activity.place }} · {{ activity.city }}</p>
-        <strong class="booking-state">{{ row.confirmed|yesno:"✓ Inscrição confirmada,× Inscrição cancelada" }}</strong>
+        <strong class="booking-state">{% if row.cancelled_by_event %}Inscrição cancelada pelo organizador{% else %}{{ row.confirmed|yesno:"✓ Inscrição confirmada,× Inscrição cancelada" }}{% endif %}</strong>
       </div>
     </div>
+    {% if activity.cancelled_at %}
+      {% include "agenda/cancellation.html" %}
+    {% else %}
     <div class="forecast booking-weather {{ outlook.0 }}">
       <span>Previsão do dia</span>
       {% if outlook %}
@@ -27,6 +30,7 @@
         <span>{{ weather.mensagem }}</span>
       {% endif %}
     </div>
+    {% endif %}
   </article>
   {% endwith %}
 {% empty %}

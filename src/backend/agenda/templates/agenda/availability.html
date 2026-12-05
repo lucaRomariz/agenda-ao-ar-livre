@@ -1,4 +1,6 @@
-{% if activity.starts_at <= now %}
+{% if activity.cancelled_at %}
+<span class="status closed">Encontro cancelado</span>
+{% elif activity.starts_at <= now %}
 <span class="status closed">Inscrições encerradas</span>
 {% elif activity.remaining <= 0 %}
 <span class="status closed">Lotado</span>

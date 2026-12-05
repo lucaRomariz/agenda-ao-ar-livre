@@ -110,3 +110,19 @@ th { background:var(--mint); }
   .booking-info { padding:20px 16px; gap:14px; }
   .booking-weather { padding:16px; }
 }
+
+.organized { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:start; gap:20px; padding:24px; }
+.organized h2 { font-size:1.32rem; margin:6px 0; }
+.organized p { margin:6px 0 12px; }
+.actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
+.danger { color:#982b2d; }
+.destructive { background:#982b2d; }
+.destructive:hover { background:#752023; }
+.cancellation { display:flex; flex-direction:column; padding:20px; background:#f9eae5; color:#782b24; border-left:5px solid; }
+.cancellation p { margin:8px 0 0; }
+.detail textarea { width:100%; padding:12px; font:inherit; border:1px solid #93a69b; border-radius:9px; }
+.detail input[type=checkbox] { width:22px; min-height:22px; accent-color:var(--forest); }
+@media(max-width:800px) {
+  .organized { grid-template-columns:auto minmax(0,1fr); padding:16px; gap:14px; }
+  .organized .actions { grid-column:1/-1; }
+}

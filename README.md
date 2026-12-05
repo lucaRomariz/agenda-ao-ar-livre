@@ -2,7 +2,7 @@
 
 ## Entrega 2 · Aplicação Django
 
-O catálogo permite buscar por cidade e texto, consultar a previsão do encontro, criar conta e gerenciar inscrições. Organizadores com permissões de atividade no painel administrativo cadastram encontros e consultam um relatório por cidade com exportação CSV.
+O catálogo permite buscar por cidade e texto, consultar a previsão do encontro, criar conta e gerenciar inscrições. Cada conta pode organizar seus próprios encontros, consultar um relatório por cidade e exportar o CSV.
 
 ```sh
 python3 -m venv .venv
@@ -13,11 +13,14 @@ export DJANGO_DEBUG=True
 cd src/backend
 python manage.py migrate
 python manage.py demo
-python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Abra [o catálogo local](http://127.0.0.1:8000/). Para demonstrar o relatório, atribua a atividade ao organizador no painel. Para testar inscrições, entre com uma conta de participante. Conforme orientação do professor, a avaliação será local. A consulta à Open-Meteo requer internet.
+Abra [o catálogo local](http://127.0.0.1:8000/). A avaliação é local. A previsão da Open-Meteo requer internet.
+
+Em um banco local novo, `demo` cria dez encontros com datas relativas ao dia da execução, 24 inscrições, seis participantes e o superusuário `admin_teste`. As senhas aleatórias aparecem uma única vez no terminal. Repetir o comando preserva as contas, as datas e as alterações. Para redefinir uma senha local, use `python manage.py changepassword NOME_DO_USUARIO`.
+
+Em [Meus encontros](http://127.0.0.1:8000/meus-encontros/), `demo_agenda_3` organiza três atividades em que `admin_teste` participa. Cada organizador pode excluir rascunhos sem histórico ou cancelar definitivamente encontros futuros publicados. Os participantes veem o motivo em Minhas inscrições. Local e horário ficam fixos após a primeira inscrição. A capacidade deve comportar todas as confirmações.
 
 - [API de atividades local](http://127.0.0.1:8000/api/v1/atividades/) · [Documentação e exemplos](docs/api/api-implementada.md)
 - [Roteiro da demonstração](docs/planejamento/apresentacao-entrega-2.md)

@@ -22,6 +22,10 @@ from .models import Activity, Registration
 from .weather import forecast, outlook
 
 
+PUBLIC_FIELDS = ('id', 'title', 'city', 'place', 'starts_at', 'capacity', 'description',
+                 'cancelled_at', 'cancellation_reason')
+
+
 def catalogue(request):
     records = Activity.objects.filter(published=True)
     query = request.GET.get('q', '').strip()
@@ -43,9 +47,9 @@ def with_availability(records):
 def detail(request, pk):
     activity = get_object_or_404(with_availability(Activity.objects.filter(published=True)), pk=pk)
     confirmed = request.user.is_authenticated and activity.registrations.filter(user=request.user, confirmed=True).exists()
-    weather = forecast(activity)
+    weather = None if activity.cancelled_at else forecast(activity)
     return render(request, 'agenda/detail.html', {
-        'activity': activity, 'weather': weather, 'outlook': outlook(weather), 'confirmed': confirmed, 'now': timezone.now(),
+        'activity': activity, 'weather': weather, 'outlook': outlook(weather) if weather else None, 'confirmed': confirmed, 'now': timezone.now(),
     })
 
 
@@ -57,14 +61,17 @@ def activity_json(request, pk, weather=False):
         return JsonResponse({'erro': 'Atividade não encontrada.'}, status=404)
     if weather:
         return JsonResponse(forecast(activity))
-    return JsonResponse(records.values('id', 'title', 'description', 'city', 'place', 'starts_at', 'capacity').get())
+    return JsonResponse({key: getattr(activity, key) for key in PUBLIC_FIELDS})
 
 
 @login_required
 @require_GET
 def report(request):
     records = catalogue(request).filter(organizer=request.user)
-    rows = list(records.values('city').annotate(total=Count('id'), capacity=Sum('capacity')).order_by('city'))
+    rows = list(records.values('city').annotate(
+        total=Count('id'), cancelled=Count('cancelled_at'),
+        capacity=Sum('capacity', filter=Q(cancelled_at__isnull=True), default=0),
+    ).order_by('city'))
     counts = dict(Registration.objects.filter(activity__in=records, confirmed=True)
                   .values('activity__city').annotate(total=Count('id')).values_list('activity__city', 'total'))
     for row in rows:
@@ -73,12 +80,12 @@ def report(request):
         response = HttpResponse(content_type='text/csv; charset=utf-8')
         response['Content-Disposition'] = 'attachment; filename="atividades.csv"'
         writer = csv.writer(response)
-        writer.writerow(['Cidade', 'Encontros', 'Capacidade', 'Inscrições confirmadas'])
+        writer.writerow(['Cidade', 'Encontros', 'Capacidade', 'Inscrições confirmadas', 'Encontros cancelados'])
         for row in rows:
             city = row['city']
             if city.lstrip().startswith(('=', '+', '-', '@')) or city.startswith(('\t', '\r', '\n')):
                 city = "'" + city
-            writer.writerow([city, row['total'], row['capacity'], row['confirmed']])
+            writer.writerow([city, row['total'], row['capacity'], row['confirmed'], row['cancelled']])
         return response
     return render(request, 'agenda/report.html', {'rows': rows})
 
@@ -93,9 +100,7 @@ def index(request):
 
 @require_GET
 def activities(request):
-    records = catalogue(request).values(
-        'id', 'title', 'city', 'place', 'starts_at', 'capacity', 'description',
-    )
+    records = catalogue(request).values(*PUBLIC_FIELDS)
     try:
         size = int(request.GET.get('page_size', 20))
         number = int(request.GET.get('page', 1))
@@ -141,7 +146,7 @@ def register(request, pk):
     existing = activity.registrations.filter(user=request.user).first()
     if request.POST.get('acao') not in ('inscrever', 'cancelar'):
         return HttpResponseBadRequest('Ação inválida.')
-    if activity.starts_at <= timezone.now() or activity.organizer_id == request.user.pk:
+    if activity.cancelled_at or activity.starts_at <= timezone.now() or activity.organizer_id == request.user.pk:
         messages.error(request, 'Inscrição indisponível para esta atividade.')
     elif confirmed and not (existing and existing.confirmed) and activity.registrations.filter(confirmed=True).count() >= activity.capacity:
         messages.error(request, 'Todas as vagas estão ocupadas.')
@@ -155,9 +160,10 @@ def register(request, pk):
 def registrations(request):
     rows = Registration.objects.filter(user=request.user).select_related('activity').order_by('activity__starts_at')
     # Consultas independentes em paralelo para evitar somar os tempos de espera.
-    activities = [row.activity for row in rows]
+    active = [row for row in rows if not row.activity.cancelled_at]
+    activities = [row.activity for row in active]
     with ThreadPoolExecutor(max_workers=4) as pool:
-        for row, weather in zip(rows, pool.map(forecast, activities)):
+        for row, weather in zip(active, pool.map(forecast, activities)):
             row.weather = weather
             row.outlook = outlook(weather)
     return render(request, 'agenda/registrations.html', {'rows': rows})

@@ -39,7 +39,8 @@ if os.getenv('POSTGRES_HOST'):
     }}
 else:
     # Apenas desenvolvimento/testes rápidos; Compose e CI usam PostgreSQL.
-    DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3'}}
+    DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': BASE_DIR / 'db.sqlite3',
+                             'OPTIONS': {'transaction_mode': 'IMMEDIATE'}}}
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
     {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},

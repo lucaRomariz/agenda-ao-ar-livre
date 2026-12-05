@@ -1,9 +1,14 @@
 from django.contrib import admin
 from django.contrib.auth.views import LoginView, LogoutView
 from django.urls import path
-from agenda import views
+from agenda import organizer, views
 
 urlpatterns = [
+    path('meus-encontros/', organizer.meetings, name='meetings'),
+    path('meus-encontros/novo/', organizer.edit, name='new'),
+    path('meus-encontros/<int:pk>/editar/', organizer.edit, name='edit'),
+    path('meus-encontros/<int:pk>/cancelar/', organizer.cancel, name='cancel'),
+    path('meus-encontros/<int:pk>/excluir/', organizer.delete_draft, name='delete_draft'),
     path('', views.index, name='index'),
     path('atividades/<int:pk>/', views.detail, name='detail'),
     path('accounts/login/', LoginView.as_view(template_name='agenda/form.html'), name='login'),
