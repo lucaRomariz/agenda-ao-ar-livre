@@ -7,11 +7,7 @@
   <strong>{{ activity.place }} · {{ activity.city }}</strong>
   <p>{{ activity.description }}</p>
   {% include "agenda/availability.html" %} · Capacidade de {{ activity.capacity }} participantes
-  <aside>
-    <h2>Previsão para o dia</h2>
-    <p>{{ weather.mensagem }}</p>
-    <a href="https://open-meteo.com/">Open-Meteo ↗</a>
-  </aside>
+  {% include "agenda/weather.html" %}
   {% if user.is_authenticated and user.pk == activity.organizer_id %}
     Você organiza este encontro. <a href="/relatorio/">Ver relatório</a>
   {% elif activity.starts_at > now %}

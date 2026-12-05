@@ -18,7 +18,7 @@ from django.shortcuts import redirect
 from django.utils import timezone
 from django.views.decorators.http import require_POST
 from .models import Activity, Registration
-from .weather import forecast
+from .weather import forecast, outlook
 
 
 def catalogue(request):
@@ -42,8 +42,9 @@ def with_availability(records):
 def detail(request, pk):
     activity = get_object_or_404(with_availability(Activity.objects.filter(published=True)), pk=pk)
     confirmed = request.user.is_authenticated and activity.registrations.filter(user=request.user, confirmed=True).exists()
+    weather = forecast(activity)
     return render(request, 'agenda/detail.html', {
-        'activity': activity, 'weather': forecast(activity), 'confirmed': confirmed, 'now': timezone.now(),
+        'activity': activity, 'weather': weather, 'outlook': outlook(weather), 'confirmed': confirmed, 'now': timezone.now(),
     })
 
 

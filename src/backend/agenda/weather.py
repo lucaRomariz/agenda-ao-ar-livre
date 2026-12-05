@@ -37,3 +37,20 @@ def forecast(activity):
             cached = dict(estado=result['estado'], mensagem=result['mensagem'])
         cache.set(key, cached, 1800 if cached['estado'] == 'disponivel' else 60)
     return {**result, **cached}
+
+
+def outlook(weather):
+    """Indicador da agenda para o dia inteiro, sem alterar o contrato da API."""
+    if weather['estado'] != 'disponivel':
+        return None
+    low, high = weather['min_c'], weather['max_c']
+    rain = weather['probabilidade_chuva_pct']
+    if high >= 35 or low <= 5:
+        return ('critical', 'Crítico', 'Calor intenso' if high >= 35 else 'Frio intenso')
+    if rain >= 80:
+        return ('critical', 'Crítico', 'Chuva muito provável')
+    if high >= 30 or low < 12:
+        return ('caution', 'Atenção', 'Temperatura elevada' if high >= 30 else 'Temperatura baixa')
+    if rain >= 40:
+        return ('caution', 'Atenção', 'Possibilidade de chuva')
+    return ('good', 'Favorável', 'Temperatura amena e pouca chance de chuva')
