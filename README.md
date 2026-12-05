@@ -17,13 +17,15 @@ python manage.py createsuperuser
 python manage.py runserver
 ```
 
-Abra [o catálogo local](http://127.0.0.1:8000/). Para demonstrar o relatório, atribua a atividade ao organizador no painel. Para testar inscrições, entre com uma conta de participante. A URL pública depende da hospedagem do grupo.
+Abra [o catálogo local](http://127.0.0.1:8000/). Para demonstrar o relatório, atribua a atividade ao organizador no painel. Para testar inscrições, entre com uma conta de participante. Conforme orientação do professor, a avaliação será local. A consulta à Open-Meteo requer internet.
 
 - [API implementada e exemplos](docs/api/api-implementada.md)
-- [Testes e segurança](docs/seguranca/README.md)
+- [Roteiro da demonstração](docs/planejamento/apresentacao-entrega-2.md)
 - [Configuração DevOps](docs/planejamento/entrega-2-devops.md)
 
 
+
+## Entrega 1 · Planejamento original
 
 ![Assinatura visual](images/logo.svg)
 

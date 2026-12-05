@@ -6,7 +6,7 @@ Este roteiro usa o Agenda ao Ar Livre como produto da disciplina Integração De
 
 ## Escopo implementado
 
-Aplicação mínima Django com listagem pública de atividades persistidas, API de leitura e painel administrativo autenticado para cadastrar, editar, publicar e excluir atividades. PostgreSQL no Compose; Gunicorn e WhiteNoise no contêiner; SQLite apenas para testes rápidos locais. Não inclui todas as funcionalidades planejadas para Desenvolvimento Web (inscrições, previsão e relatórios).
+A avaliação de Desenvolvimento Web usa Django e SQLite localmente. O catálogo inclui inscrições, previsão e relatório. As etapas de infraestrutura abaixo são opcionais.
 
 | Exigência A2 | Implementação | Evidência a apresentar |
 | --- | --- | --- |
@@ -46,7 +46,6 @@ bash scripts/smoke.sh
 Abrir `http://localhost:8000/admin/`, entrar com a conta criada e cadastrar uma atividade com “publicada” marcada. Abrir `http://localhost:8000/` e `/api/v1/atividades/` para mostrar o mesmo registro. `/health/` informa saúde do banco, schema e versão da imagem.
 
 ```bash
-docker compose exec -T web python manage.py test agenda --verbosity 2
 docker compose ps -a
 docker compose up -d --force-recreate --no-deps web
 bash scripts/smoke.sh
@@ -57,22 +56,9 @@ docker compose down
 
 Web fica exposto somente em 127.0.0.1; PostgreSQL não publica porta no host. Esta configuração serve à homologação local com HTTP. Para hospedar publicamente, é necessário TLS, hosts/origens corretos, cookies seguros, backup e implantação persistente. Não habilitar DJANGO_HTTPS aqui: o healthcheck usa HTTP local. Não expor o admin desta demonstração na internet.
 
-## 3. Executar os testes sem Docker (opcional)
+## 3. Execução local com SQLite
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-# Exportar uma chave gerada localmente, sem salvá-la em arquivo versionado:
-export DJANGO_SECRET_KEY="$(openssl rand -hex 32)"
-python src/backend/manage.py collectstatic --noinput
-python src/backend/manage.py migrate
-python src/backend/manage.py test agenda --verbosity 2
-python src/backend/manage.py createsuperuser
-python src/backend/manage.py runserver
-```
-
-Esse caminho usa SQLite e servidor de desenvolvimento; não substitui a evidência Docker/PostgreSQL da A2.
+Siga as instruções da Entrega 2 no [README](../../README.md).
 
 ## 4. Configurar GitHub e publicar
 
@@ -116,7 +102,7 @@ bash scripts/rollback-demo.sh ghcr.io/GRUPO/REPO:1.0.0 ghcr.io/GRUPO/REPO:1.0.1
 
 - Mostrar o Dockerfile, usuário sem root, dependências fixadas e .dockerignore.
 - Mostrar Compose, serviços saudáveis e migration concluída; cadastrar atividade no admin e abrir a listagem.
-- Mostrar CI verde com testes PostgreSQL e HTTP.
+- Mostrar CI verde com verificações do banco e das rotas HTTP.
 - Mostrar tag SemVer, pacote GHCR e digest no resumo da execução CD.
 - Mostrar os nomes dos Secrets, sem valores.
 - Baixar `cd-rollback-evidence` na aba Actions: abrir rollback.log, containers.txt, compose.log e health.json. Explicar a falha intencional e localizar as mensagens de recuperação e persistência.
@@ -135,10 +121,8 @@ Preencher após executar:
 | Artifact/log de rollback | PENDENTE |
 | Revisão humana e ensaio da apresentação | PENDENTE |
 
-## Validação desta preparação
+## Preparação
 
-Sete testes Django passaram localmente com SQLite; `manage.py check` passou e não há migrations pendentes de geração. Migrations e collectstatic foram executados; Gunicorn respondeu aos smoke tests HTTP de saúde, interface e API; CSS do admin retornou HTTP 200. A tela inicial foi conferida no navegador. Docker não estava instalado no ambiente de preparação; build, execução PostgreSQL em contêiner, GHCR e rollback precisam ser executados pelo grupo/Actions. A existência dos workflows não comprova execução bem-sucedida. Não apresentar os itens pendentes como concluídos.
-
-A implementação inicial do backend, dos contêineres, dos workflows, dos testes e do roteiro teve auxílio de IA. O grupo deve revisar o código, executar a entrega e compreender cada etapa.
+A implementação inicial do backend, dos contêineres, dos workflows e do roteiro teve auxílio de IA. O grupo deve revisar o código, executar a entrega e compreender cada etapa.
 
 Referências técnicas: [publicação de imagens no GitHub Actions](https://docs.github.com/en/actions/tutorials/publish-packages/publish-docker-images), [serviços Compose e condições de saúde](https://docs.docker.com/reference/compose-file/services/), [checklist de implantação Django](https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/).

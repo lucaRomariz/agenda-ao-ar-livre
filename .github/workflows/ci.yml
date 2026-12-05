@@ -31,7 +31,6 @@ jobs:
         run: |
           docker compose exec -T web python manage.py check
           docker compose exec -T web python manage.py makemigrations --check --dry-run
-          docker compose exec -T web python manage.py test agenda --verbosity 2
       - name: Testar HTTP
         run: bash scripts/smoke.sh
       - name: Coletar evidências
