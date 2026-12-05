@@ -19,7 +19,7 @@ python manage.py runserver
 
 Abra [o catálogo local](http://127.0.0.1:8000/). Para demonstrar o relatório, atribua a atividade ao organizador no painel. Para testar inscrições, entre com uma conta de participante. Conforme orientação do professor, a avaliação será local. A consulta à Open-Meteo requer internet.
 
-- [API implementada e exemplos](docs/api/api-implementada.md)
+- [API de atividades local](http://127.0.0.1:8000/api/v1/atividades/) · [Documentação e exemplos](docs/api/api-implementada.md)
 - [Roteiro da demonstração](docs/planejamento/apresentacao-entrega-2.md)
 - [Configuração DevOps](docs/planejamento/entrega-2-devops.md)
 
