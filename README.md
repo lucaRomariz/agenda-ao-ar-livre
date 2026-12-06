@@ -23,6 +23,7 @@ Em um banco local novo, `demo` cria dez encontros com datas relativas ao dia da 
 Em [Meus encontros](http://127.0.0.1:8000/meus-encontros/), `demo_agenda_3` organiza três atividades em que `admin_teste` participa. Cada organizador pode excluir rascunhos sem histórico ou cancelar definitivamente encontros futuros publicados. Os participantes veem o motivo em Minhas inscrições. Local e horário ficam fixos após a primeira inscrição. A capacidade deve comportar todas as confirmações.
 
 - [API de atividades local](http://127.0.0.1:8000/api/v1/atividades/) · [Documentação e exemplos](docs/api/api-implementada.md)
+- Guia de estudo do sistema em [PDF](docs/planejamento/guia-miguel.pdf) e [Word](docs/planejamento/guia-miguel.docx)
 - [Roteiro da demonstração](docs/planejamento/apresentacao-entrega-2.md)
 - [Configuração DevOps](docs/planejamento/entrega-2-devops.md)
 
