@@ -1,0 +1,42 @@
+{% extends "agenda/base.html" %}
+{% block content %}
+<div class="heading registrations-heading">
+  <h1>Minhas inscrições</h1>
+  <a href="/">Explorar atividades ↗</a>
+</div>
+{% for row in rows %}
+  {% with activity=row.activity weather=row.weather outlook=row.outlook %}
+  <article class="booking">
+    <div class="booking-info">
+      <time datetime="{{ activity.starts_at|date:'c' }}"><span>{{ activity.starts_at|date:"M" }}</span>{{ activity.starts_at|date:"d" }}</time>
+      <div>
+        <small>{{ activity.starts_at|date:"l"|capfirst }} · {{ activity.starts_at|date:"H:i" }} · {{ activity.starts_at|date:"Y" }}</small>
+        <h2>{% if activity.published %}<a href="{% url 'detail' activity.pk %}">{{ activity.title }} ↗</a>{% else %}{{ activity.title }}{% endif %}</h2>
+        <p>{{ activity.place }} · {{ activity.city }}</p>
+        <strong class="booking-state">{% if row.cancelled_by_event %}Inscrição cancelada pelo organizador{% else %}{{ row.confirmed|yesno:"✓ Inscrição confirmada,× Inscrição cancelada" }}{% endif %}</strong>
+      </div>
+    </div>
+    {% if activity.cancelled_at %}
+      {% include "agenda/cancellation.html" %}
+    {% else %}
+    <div class="forecast booking-weather {{ outlook.0 }}">
+      <span>Previsão do dia</span>
+      {% if outlook %}
+        <strong>{{ outlook.1 }}</strong>
+        <span>{{ outlook.2 }}</span>
+        <b>{{ weather.min_c|floatformat:"-1" }} a {{ weather.max_c|floatformat:"-1" }} °C · {{ weather.probabilidade_chuva_pct }}% de chance de chuva</b>
+      {% else %}
+        <strong>Sem previsão</strong>
+        <span>{{ weather.mensagem }}</span>
+      {% endif %}
+    </div>
+    {% endif %}
+  </article>
+  {% endwith %}
+{% empty %}
+  <p>Você ainda não tem inscrições.</p>
+{% endfor %}
+{% if rows %}
+<p><small>Previsão diária da <a href="https://open-meteo.com/">Open-Meteo</a>. Abra o encontro para consultar os critérios da Agenda.</small></p>
+{% endif %}
+{% endblock %}

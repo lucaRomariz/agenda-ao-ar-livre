@@ -1,5 +1,36 @@
 # Agenda ao Ar Livre
 
+## Entrega 2 · Aplicação Django
+
+O catálogo permite buscar por cidade e texto, consultar a previsão do encontro, criar conta e gerenciar inscrições. Cada conta pode organizar seus próprios encontros, consultar um relatório por cidade e exportar o CSV.
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+export DJANGO_SECRET_KEY="$(python -c 'import secrets; print(secrets.token_urlsafe(48))')"
+export DJANGO_DEBUG=True
+cd src/backend
+python manage.py migrate
+python manage.py demo
+python manage.py runserver
+```
+
+Abra [o catálogo local](http://127.0.0.1:8000/). A avaliação é local. A previsão da Open-Meteo requer internet.
+
+Em um banco local novo, `demo` cria dez encontros com datas relativas ao dia da execução, 24 inscrições, seis participantes e o superusuário `admin_teste`. As senhas aleatórias aparecem uma única vez no terminal. Repetir o comando preserva as contas, as datas e as alterações. Para redefinir uma senha local, use `python manage.py changepassword NOME_DO_USUARIO`.
+
+Em [Meus encontros](http://127.0.0.1:8000/meus-encontros/), `demo_agenda_3` organiza três atividades em que `admin_teste` participa. Cada organizador pode excluir rascunhos sem histórico ou cancelar definitivamente encontros futuros publicados. Os participantes veem o motivo em Minhas inscrições. Local e horário ficam fixos após a primeira inscrição. A capacidade deve comportar todas as confirmações.
+
+- [API de atividades local](http://127.0.0.1:8000/api/v1/atividades/) · [Documentação e exemplos](docs/api/api-implementada.md)
+- Guia de estudo do sistema em [PDF](docs/planejamento/guia-miguel.pdf) e [Word](docs/planejamento/guia-miguel.docx)
+- [Roteiro da demonstração](docs/planejamento/apresentacao-entrega-2.md)
+- [Configuração DevOps](docs/planejamento/entrega-2-devops.md)
+
+
+
+## Entrega 1 · Planejamento original
+
 ![Assinatura visual](images/logo.svg)
 
 **Seu próximo encontro começa lá fora.** Plataforma proposta para organizar atividades gratuitas, controlar inscrições e consultar a previsão do tempo no local do evento.

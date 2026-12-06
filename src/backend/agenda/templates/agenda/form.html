@@ -1,0 +1,2 @@
+{% extends "agenda/base.html" %}
+{% block content %}<article class="account"><h1>{{ title|default:"Entrar" }}</h1><form method="post">{% csrf_token %}{{ form.as_p }}<button>{{ title|default:"Entrar" }}</button></form></article>{% endblock %}

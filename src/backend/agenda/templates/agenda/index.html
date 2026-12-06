@@ -1,0 +1,31 @@
+{% extends "agenda/base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="landscape" aria-hidden="true"><i></i><b></b></div>
+  <h1>Seu próximo encontro<br> começa <em>lá fora.</em></h1>
+  <form class="filters">
+    <label>Atividade<input name="q" type="search" placeholder="Yoga, pedal, fotografia…" value="{{ request.GET.q }}"></label>
+    <label>Cidade<input name="cidade" list="cidades" placeholder="Todas as cidades" value="{{ request.GET.cidade }}"></label>
+    <datalist id="cidades">{% for city in cities %}<option value="{{ city }}">{% endfor %}</datalist>
+    <button>Buscar encontros</button>
+  </form>
+</section>
+<div class="heading">
+  <h2>Encontros gratuitos <small>({{ activities|length }})</small></h2>
+  {% if request.GET %}<a href="/">Limpar filtros</a>{% endif %}
+</div>
+<section class="grid" aria-label="Atividades publicadas">
+  {% for activity in activities %}
+  <a class="event" href="{% url 'detail' activity.pk %}">
+    <time datetime="{{ activity.starts_at|date:'c' }}"><span>{{ activity.starts_at|date:"M" }}</span>{{ activity.starts_at|date:"d" }}</time>
+    <div>
+      <small>{{ activity.starts_at|date:"l"|capfirst }} · {{ activity.starts_at|date:"H:i" }}</small>
+      <h3>{{ activity.title }}</h3>
+      <p>{{ activity.place }} · {{ activity.city }}</p>
+      {% include "agenda/availability.html" %}
+    </div>
+    <span class="arrow" aria-hidden="true">↗</span>
+  </a>
+  {% empty %}<p>Nenhum encontro encontrado. Experimente outra busca.</p>{% endfor %}
+</section>
+{% endblock %}

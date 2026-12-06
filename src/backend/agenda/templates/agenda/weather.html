@@ -1,0 +1,31 @@
+{% load l10n %}
+<aside class="forecast {{ outlook.0 }}" aria-labelledby="forecast-title">
+  <h2 id="forecast-title">Previsão do dia · {{ weather.data|date:"d/m" }}</h2>
+  {% if outlook %}
+    <div class="verdict">
+      <span class="signal" aria-hidden="true">{% if outlook.0 == 'good' %}✓{% else %}!{% endif %}</span>
+      <div><strong>{{ outlook.1 }}</strong><div>{{ outlook.2 }}</div></div>
+    </div>
+    <dl class="readings">
+      <div><dt>Mínima</dt><dd>{{ weather.min_c|floatformat:"-1" }} °C</dd></div>
+      <div><dt>Máxima</dt><dd>{{ weather.max_c|floatformat:"-1" }} °C</dd></div>
+      <div class="rain">
+        <dt>Chance de chuva</dt><dd>{{ weather.probabilidade_chuva_pct }}%
+          <span class="rain-track" aria-hidden="true"><span style="width:{{ weather.probabilidade_chuva_pct|unlocalize }}%"></span></span>
+        </dd>
+      </div>
+    </dl>
+    <details>
+      <summary>Como a Agenda classifica o dia?</summary>
+      <p>A classificação considera o dia inteiro e usa a condição mais desfavorável. A chance de chuva indica probabilidade, sem estimar intensidade.</p>
+      <ul>
+        <li><strong>Crítico</strong> com chance de chuva de 80% ou mais, máxima a partir de 35 °C ou mínima de até 5 °C.</li>
+        <li><strong>Atenção</strong> com chance de chuva a partir de 40%, máxima a partir de 30 °C ou mínima abaixo de 12 °C, se nenhum critério crítico se aplicar.</li>
+        <li><strong>Favorável</strong> nos demais casos.</li>
+      </ul>
+    </details>
+  {% else %}
+    <p>{{ weather.mensagem }}</p>
+  {% endif %}
+  <a href="https://open-meteo.com/">Dados da Open-Meteo ↗</a>
+</aside>

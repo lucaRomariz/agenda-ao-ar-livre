@@ -1,0 +1,32 @@
+{% extends "agenda/base.html" %}
+{% block content %}
+<div class="heading registrations-heading">
+  <h1>Meus encontros</h1>
+  <a class="button" href="{% url 'new' %}">+ Novo encontro</a>
+</div>
+{% for activity in activities %}
+<article class="organized">
+  <time datetime="{{ activity.starts_at|date:'c' }}"><span>{{ activity.starts_at|date:'M' }}</span>{{ activity.starts_at|date:'d' }}</time>
+  <div>
+    <small>{{ activity.starts_at|date:"l"|capfirst }} · {{ activity.starts_at|date:"H:i · Y" }}</small>
+    <h2>{% if activity.published %}<a href="{% url 'detail' activity.pk %}">{{ activity.title }}</a>{% else %}{{ activity.title }}{% endif %}</h2>
+    <p>{{ activity.place }} · {{ activity.city }}</p>
+    {% if activity.published %}
+      {% include "agenda/availability.html" %}
+      {% if activity.cancelled_at %}<p>{{ activity.cancellation_reason }}</p>
+      {% else %}<small>Capacidade de {{ activity.capacity }}</small>{% endif %}
+    {% else %}<span class="status closed">Rascunho</span>{% endif %}
+  </div>
+  {% if not activity.published or not activity.cancelled_at and activity.starts_at > now %}
+  <div class="actions">
+    <a class="button quiet" href="{% url 'edit' activity.pk %}">Editar</a>
+    {% if activity.published %}
+      <a class="danger" href="{% url 'cancel' activity.pk %}">Cancelar encontro</a>
+    {% else %}
+      <a class="danger" href="{% url 'delete_draft' activity.pk %}">Excluir rascunho</a>
+    {% endif %}
+  </div>
+  {% endif %}
+</article>
+{% empty %}<p>Crie seu primeiro encontro para organizar uma atividade.</p>{% endfor %}
+{% endblock %}

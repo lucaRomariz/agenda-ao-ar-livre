@@ -1,0 +1,165 @@
+[
+  {
+    "title": "Passeio demonstrativo no Ibirapuera",
+    "city": "São Paulo",
+    "place": "Parque Ibirapuera",
+    "capacity": 12,
+    "latitude": -23.5874,
+    "longitude": -46.6576,
+    "description": "Encontro fictício para demonstrar a Agenda ao Ar Livre.",
+    "days": 1,
+    "hour": 11,
+    "organizer": "admin_teste",
+    "participants": []
+  },
+  {
+    "title": "Yoga à beira do lago",
+    "city": "Brasília",
+    "place": "Pontão do Lago Sul",
+    "capacity": 14,
+    "latitude": -15.825,
+    "longitude": -47.872,
+    "description": "Prática leve no gramado. Traga um tapete ou uma canga. Atividade fictícia.",
+    "days": 1,
+    "hour": 7,
+    "organizer": "admin_teste",
+    "participants": [
+      "demo_agenda_0",
+      "demo_agenda_1",
+      "demo_agenda_2",
+      "demo_agenda_3",
+      "demo_agenda_4"
+    ]
+  },
+  {
+    "title": "Desenho no Jardim Botânico",
+    "city": "Curitiba",
+    "place": "Jardim Botânico",
+    "capacity": 6,
+    "latitude": -25.442,
+    "longitude": -49.239,
+    "description": "Vamos desenhar a estufa e os jardins. Encontro na entrada principal, com papel e lápis. Atividade fictícia.",
+    "days": 2,
+    "hour": 10,
+    "organizer": "admin_teste",
+    "participants": [
+      "demo_agenda_0",
+      "demo_agenda_1",
+      "demo_agenda_2",
+      "demo_agenda_3",
+      "demo_agenda_4",
+      "demo_agenda_5"
+    ]
+  },
+  {
+    "title": "Pedal pela Pampulha",
+    "city": "Belo Horizonte",
+    "place": "Lagoa da Pampulha",
+    "capacity": 16,
+    "latitude": -19.858,
+    "longitude": -43.979,
+    "description": "Volta em ritmo tranquilo pela orla. Traga bicicleta, capacete e água. Atividade fictícia.",
+    "days": 3,
+    "hour": 8,
+    "organizer": "admin_teste",
+    "participants": [
+      "demo_agenda_0",
+      "demo_agenda_1",
+      "demo_agenda_2",
+      "demo_agenda_3"
+    ]
+  },
+  {
+    "title": "Fotografia ao pôr do sol",
+    "city": "Rio de Janeiro",
+    "place": "Arpoador",
+    "capacity": 10,
+    "latitude": -22.989,
+    "longitude": -43.192,
+    "description": "Explore luz e composição com câmera ou celular. Saída da praça Garota de Ipanema. Atividade fictícia.",
+    "days": 4,
+    "hour": 17,
+    "organizer": "admin_teste",
+    "participants": [
+      "demo_agenda_0",
+      "demo_agenda_1",
+      "demo_agenda_2"
+    ]
+  },
+  {
+    "title": "Observação de aves",
+    "city": "São Paulo",
+    "place": "Parque Villa-Lobos",
+    "capacity": 8,
+    "latitude": -23.547,
+    "longitude": -46.722,
+    "description": "Caminhada silenciosa pelas alamedas. Binóculos são opcionais. Atividade fictícia.",
+    "days": 5,
+    "hour": 7,
+    "organizer": "admin_teste",
+    "participants": [
+      "demo_agenda_0",
+      "demo_agenda_1"
+    ]
+  },
+  {
+    "title": "Piquenique e troca de livros",
+    "city": "Brasília",
+    "place": "Parque da Cidade",
+    "capacity": 20,
+    "latitude": -15.801,
+    "longitude": -47.913,
+    "description": "Traga um livro para trocar e um lanche. Encontro próximo ao quiosque do lago. Atividade fictícia.",
+    "days": 10,
+    "hour": 15,
+    "organizer": "admin_teste",
+    "participants": [
+      "demo_agenda_0"
+    ]
+  },
+  {
+    "title": "Aulão de futevôlei",
+    "city": "Brasília",
+    "place": "Parque do Bosque",
+    "capacity": 24,
+    "latitude": -15.794,
+    "longitude": -47.883,
+    "description": "Encontro na quadra de areia. Vamos praticar recepção e passe em duplas, com rodízio para quem está começando. Traga água e protetor solar. Atividade fictícia. A previsão usa o centro de Brasília como referência aproximada.",
+    "days": 1,
+    "hour": 9,
+    "organizer": "demo_agenda_3",
+    "participants": [
+      "admin_teste"
+    ]
+  },
+  {
+    "title": "Caminhada ao entardecer",
+    "city": "Brasília",
+    "place": "Parque da Cidade",
+    "capacity": 18,
+    "latitude": -15.801,
+    "longitude": -47.913,
+    "description": "Percurso leve de 3 km com saída do quiosque perto do lago. Atividade fictícia.",
+    "days": 3,
+    "hour": 17,
+    "organizer": "demo_agenda_3",
+    "participants": [
+      "admin_teste"
+    ]
+  },
+  {
+    "title": "Treino de equilíbrio na fita",
+    "city": "Brasília",
+    "place": "Pontão do Lago Sul",
+    "capacity": 12,
+    "latitude": -15.825,
+    "longitude": -47.872,
+    "description": "Introdução ao slackline no gramado, com fita baixa e apoio para iniciantes. Atividade fictícia.",
+    "days": 5,
+    "hour": 8,
+    "organizer": "demo_agenda_3",
+    "participants": [
+      "admin_teste"
+    ]
+  }
+]
